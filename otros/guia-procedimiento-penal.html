@@ -117,13 +117,25 @@ details[open] .chev{transform:rotate(90deg)}
 .road li:last-child::before{display:none}
 .dot2{width:22px;height:22px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
 .road h3{font-size:17px}.road p{margin:2px 0 8px;color:var(--muted);font-size:14px}
+.frase{background:var(--accent);color:var(--card);border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.45}
+.frase b{color:inherit}
+.simple{background:var(--accent-soft);border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.55}
+.ej{border-left:4px solid var(--ok);background:var(--ok-soft);border-radius:0 12px 12px 0;padding:10px 14px;font-size:15px}
+.calc{background:var(--card);border:2px dashed var(--accent);border-radius:12px;padding:12px 14px;text-align:center;font-weight:700;font-size:17px}
+.calc small{display:block;font-weight:500;font-size:14px;margin-top:4px;color:var(--muted)}
+.art{display:inline-block;background:var(--ink);color:var(--bg);font-size:11.5px;font-weight:700;letter-spacing:.03em;border-radius:6px;padding:2px 7px;margin-right:4px;vertical-align:1px;white-space:nowrap}
+ol.easy,ul.easy{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:7px;font-size:15.5px}
+.gl{display:grid;grid-template-columns:1fr;gap:8px;margin:0}
+.gl dt{font-weight:800;color:var(--accent)}
+.gl dd{margin:0 0 4px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.ub h3{font-size:16px;margin-top:10px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
 <div class="wrap">
   <header class="top">
     <h1>Procedimiento Penal 2: recuperación</h1>
-    <p>Lee cada tema, contesta la preguntita y luego practica con las tarjetas y el examen. Tu avance se guarda en este navegador.</p>
+    <p>Empieza por las <b>palabras difíciles</b>, luego lee cada tema (están explicados fácil, con ejemplos) y contesta la preguntita. Después practica en Artículos, Casos y Examen.</p>
     <div class="prog"><span id="progTxt">0 de 8 temas</span><div class="bar"><i id="progBar"></i></div></div>
   </header>
   <nav role="tablist">
@@ -162,131 +174,170 @@ details[open] .chev{transform:rotate(90deg)}
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 /* ---------- TEMAS ---------- */
+const A_=(n,l)=>`<span class="art">Art. ${n}${l?' '+l:''}</span>`;
 const UNITS=[
-{t:"Extinción de la acción penal",html:`
-<p>Art. <b>485 CNPP</b>: la pretensión punitiva y la potestad para ejecutar penas y medidas de seguridad se <mark>extinguen</mark> por <b>10 causas</b>:</p>
-<div class="pills"><span class="pill"><b>I</b> Cumplimiento de la pena</span><span class="pill"><b>II</b> Muerte del acusado/sentenciado</span><span class="pill"><b>III</b> Reconocimiento de inocencia o anulación de sentencia</span><span class="pill"><b>IV</b> Perdón (delitos de querella)</span><span class="pill"><b>V</b> Indulto</span><span class="pill"><b>VI</b> Amnistía</span><span class="pill"><b>VII</b> Prescripción</span><span class="pill"><b>VIII</b> Supresión del tipo penal</span><span class="pill"><b>IX</b> Sentencia anterior por los mismos hechos</span><span class="pill"><b>X</b> Criterio de oportunidad o solución alterna cumplida</span></div>
-<div class="tip"><b>Truco:</b> "<b>C</b>uando <b>M</b>uere, <b>R</b>econocen, <b>P</b>erdonan, <b>I</b>ndultan, <b>A</b>mnistían, <b>P</b>rescribe, <b>S</b>uprimen, <b>S</b>entencian y <b>C</b>umple" → CMRPIAPSSC.</div>
-<h3>Muerte del delincuente · Art. 109 CPNL</h3>
-<p>Extingue la acción persecutoria y la sanción, <mark>pero NO</mark> la <b>reparación del daño</b> ni el <b>decomiso</b> de instrumentos y objetos del delito (cuando la sentencia causó ejecutoria). El ofendido conserva su derecho a la reparación.</p>
-<h3>Perdón del ofendido · Art. 111 CPNL</h3>
-<p><b>Requisitos:</b></p>
-<ul><li>Que el delito se persiga a <mark>instancia de parte</mark> (querella).</li><li>Que se conceda <b>antes de que cause ejecutoria</b> la sentencia definitiva.</li><li>Que la víctima esté <b>informada</b> del significado y trascendencia del perdón.</li></ul>
-<div class="tip"><b>Ojo:</b> el perdón al <b>autor</b> beneficia a partícipes y encubridores (si se reparó el daño). El perdón a un <b>partícipe o encubridor</b> solo beneficia a ese.</div>
-<p><b>También procede en delitos de oficio</b> si: no son graves, la pena máxima <mark>no excede 6 años</mark> y hay acuerdo por <b>mediación o conciliación</b>, informando al MP y al juez.</p>
-<p><b>No procede el perdón</b> en violencia familiar contra víctimas de 12 a menores de 18 con daño psicológico, ciertas lesiones calificadas o que tarden más de 15 días, ni con víctimas menores de 12 en violencia familiar. Tampoco si el imputado:</p>
-<ul><li><b>A)</b> Obtuvo perdón por delitos dolosos de oficio en los <b>2 años</b> anteriores.</li><li><b>B)</b> Celebró acuerdos reparatorios por dolosos de oficio, salvo que pasaran <b>2 años</b> de cumplir el último.</li><li><b>C)</b> Incumplió un acuerdo reparatorio, salvo absolución o <b>5 años</b> desde el incumplimiento.</li></ul>`,
-check:{q:"La muerte del delincuente NO extingue…",o:["La acción persecutoria","La sanción de prisión","La reparación del daño y el decomiso"],a:2,w:"Art. 109 CPNL: quedan a salvo la reparación del daño y el decomiso."}},
+{t:"Cuándo se acaba el caso (extinción)",html:`
+<div class="frase">🎯 <b>En una frase:</b> hay 10 razones por las que el Estado ya <b>no puede seguir el caso</b> ni castigar a la persona.</div>
+<div class="simple"><b>Explícamelo fácil:</b> imagina que el caso penal es una carrera. "Extinguir" es cuando la carrera <b>se termina antes o se cancela</b>: porque ya cumplió su castigo, porque murió, porque lo perdonaron, porque pasó demasiado tiempo, etc.</div>
+<h3>Las 10 razones ${A_('485','CNPP')}</h3>
+<ol class="easy">
+<li><b>Ya cumplió</b> su pena.</li>
+<li><b>Murió</b> la persona acusada.</li>
+<li>Se demostró que era <b>inocente</b> o se <b>anuló</b> la sentencia.</li>
+<li>La víctima lo <b>perdonó</b> (solo en delitos de querella).</li>
+<li><b>Indulto</b> (perdón que da el gobierno).</li>
+<li><b>Amnistía</b> (una ley que "borra" ciertos delitos).</li>
+<li><b>Prescripción</b> (pasó mucho tiempo).</li>
+<li>Ese delito <b>ya no existe</b> en la ley.</li>
+<li>Ya lo habían <b>juzgado antes</b> por lo mismo.</li>
+<li>Cumplió un <b>acuerdo o solución alterna</b>.</li>
+</ol>
+<h3>Si muere la persona ${A_('109','CPNL')}</h3>
+<p>Se acaba el caso y el castigo, <b>PERO</b> la víctima <b>todavía puede cobrar los daños</b>, y lo que se usó para el delito se queda decomisado.</p>
+<div class="ej">💡 <b>Ejemplo:</b> Juan chocó el carro de Ana y luego murió. Ya no hay juicio contra Juan, pero Ana puede reclamar que le paguen el carro.</div>
+<h3>El perdón de la víctima ${A_('111','CPNL')}</h3>
+<p>Para que el perdón sirva se necesitan <b>3 cosas</b>:</p>
+<ol class="easy"><li>Que el delito sea de <b>querella</b> (de los que solo se persiguen si la víctima denuncia).</li><li>Que se dé <b>antes de que la sentencia quede firme</b>.</li><li>Que a la víctima le expliquen <b>qué significa perdonar</b>.</li></ol>
+<div class="tip"><b>Truco:</b> el artículo es <b>1-1-1</b> → tres unos = <b>tres requisitos</b>.</div>
+<p>👉 Si perdonan al <b>autor</b>, también se benefician sus cómplices (si se pagó el daño). Si perdonan solo a un <b>cómplice</b>, solo se beneficia ese.</p>
+<p>👉 También puede haber perdón en delitos <b>de oficio</b> si no son graves, la pena máxima es de <b>hasta 6 años</b> y se arreglaron en <b>mediación o conciliación</b>.</p>
+<p>❌ <b>No hay perdón</b> en violencia familiar contra menores ni en lesiones graves, ni si la persona ya fue perdonada o hizo acuerdos en los <b>últimos 2 años</b>, o incumplió un acuerdo (salvo que pasaran <b>5 años</b>).</p>`,
+check:{q:"Si muere el acusado, ¿la víctima puede cobrar los daños?",o:["No, todo se acaba","Sí, la reparación del daño sigue","Solo si hay testamento"],a:1,w:"Art. 109 CPNL: se acaba el castigo, pero no el derecho a la reparación."}},
 
-{t:"Prescripción",html:`
-<p><b>Prescripción:</b> vencimiento de una acción; por el <mark>simple transcurso del tiempo</mark> ya no puede llevarse a cabo algo que conforme a derecho correspondía.</p>
-<div class="tip"><b>Media aritmética</b> = (pena mínima + pena máxima) ÷ 2. Ej.: de 6 meses a 3 años → (0.5 + 3) ÷ 2 = <b>1 año 9 meses</b>.</div>
-<div class="tbl"><table>
-<tr><th>Artículo CPNL</th><th>Regla</th></tr>
-<tr><td><b>124</b></td><td>Empieza a contar desde el <mark>último acto de ejecución u omisión</mark>. Víctimas niñas, niños y adolescentes: desde que cumplan la <b>mayoría de edad</b>; plazo = media aritmética, <b>nunca menor de 5 años</b>.</td></tr>
-<tr><td><b>126</b></td><td>Si el delito solo merece <b>multa</b>: prescribe en <mark>1 año</mark>. Si además hay prisión (o es alternativa), se atiende a la de prisión.</td></tr>
-<tr><td><b>129</b></td><td>Delitos de <b>querella</b>: presentarla dentro de <mark>1 año</mark> desde que se conoce el delito y al delincuente, y en <mark>3 años</mark> independientemente de ello.</td></tr>
-<tr><td><b>136</b></td><td>La <b>multa</b> (como sanción impuesta) prescribe en <mark>2 años</mark>. Las demás sanciones: lo que debían durar <b>+ una cuarta parte</b>, nunca más de <b>60 años</b>.</td></tr>
-</table></div>
-<h3>Ejemplo: lesiones</h3>
-<ul><li><b>Art. 301-I:</b> tardan en sanar ≤ 15 días → 3 días a 6 meses o multa; <b>de querella</b> (salvo incapaces o parientes).</li><li><b>Art. 301-II:</b> más de 15 días → 6 meses a 3 años y multa.</li><li><b>Art. 302:</b> ponen en peligro la vida → 3 a 7 años y multa (media: <b>5 años</b>).</li></ul>
-<h3>Adolescentes · Art. 109 LNSIJPA</h3>
-<div class="pills"><span class="pill">Grupo etario <b>I</b>: máx. 1 año</span><span class="pill">Grupo <b>II</b>: máx. 3 años</span><span class="pill">Grupo <b>III</b>: máx. 5 años</span><span class="pill">Demás casos: 1 año</span></div>
-<p>Delitos sexuales o trata contra menores cometidos por adolescentes: corre cuando la víctima cumple <b>18 años</b>.</p>
-<div class="tip"><b>Truco adolescentes:</b> <b>1 · 3 · 5</b> (como los grupos I, II, III).</div>`,
-check:{q:"¿Desde cuándo empieza a correr la prescripción de la acción penal (Art. 124)?",o:["Desde la denuncia","Desde el último acto de ejecución u omisión","Desde la sentencia"],a:1,w:"Art. 124 CPNL."}},
+{t:"Prescripción (cuando pasa mucho tiempo)",html:`
+<div class="frase">🎯 <b>En una frase:</b> si pasa <b>demasiado tiempo</b>, ya no se puede perseguir el delito o ya no se puede aplicar el castigo.</div>
+<div class="simple"><b>Explícamelo fácil:</b> es como un cupón con <b>fecha de vencimiento</b>. Si no lo usas a tiempo, ya no sirve. La ley le pone "fecha de caducidad" a cada delito.</div>
+<h3>Primero aprende a sacar la <i>media aritmética</i></h3>
+<div class="calc">Pena mínima + pena máxima, y el resultado ÷ 2<br><small>Ejemplo: de 3 a 7 años → 3 + 7 = 10 → 10 ÷ 2 = <b>5 años</b></small></div>
+<h3>Las reglas, una por una</h3>
+<ul class="easy">
+<li>${A_('124','CPNL')} El tiempo <b>empieza a contar</b> desde el <b>último acto</b> del delito. Si la víctima es <b>menor de edad</b>, empieza a contar cuando cumpla <b>18</b>, y nunca es menos de <b>5 años</b>.</li>
+<li>${A_('126','CPNL')} Si el delito <b>solo tiene multa</b> → se vence en <b>1 año</b>.</li>
+<li>${A_('129','CPNL')} Para presentar una <b>querella</b> tienes <b>1 año</b> desde que sabes quién fue, o <b>3 años</b> como máximo.</li>
+<li>${A_('136','CPNL')} Una <b>multa</b> ya puesta se vence en <b>2 años</b>. Las demás penas: lo que iban a durar <b>+ una cuarta parte</b> (máximo 60 años).</li>
+</ul>
+<div class="ej">💡 <b>Ejemplo de querella:</b> a Ana le pegaron (lesiones leves) y supo quién fue el 1 de enero de 2026. Tiene hasta el <b>1 de enero de 2027</b> para presentar su querella.</div>
+<h3>Adolescentes ${A_('109','LNSIJPA')}</h3>
+<p>Grupo <b>I → 1 año</b> · Grupo <b>II → 3 años</b> · Grupo <b>III → 5 años</b>.</p>
+<div class="tip"><b>Truco:</b> <b>1 · 3 · 5</b>, puros números nones.</div>`,
+check:{q:"Un delito con pena de 2 a 6 años. ¿Cuál es su media aritmética?",o:["3 años","4 años","8 años"],a:1,w:"2 + 6 = 8 → 8 ÷ 2 = 4 años."}},
 
-{t:"Notificaciones, citación y medios de apremio",html:`
-<h3>Formas de notificación · Art. 82 CNPP</h3>
-<ul><li><b>I. Personalmente:</b> en audiencia, por medio tecnológico señalado, en las instalaciones del órgano o en el domicilio.</li><li><b>II.</b> Por <b>lista, estrado o boletín judicial</b>.</li><li><b>III.</b> Por <b>edictos</b>: cuando se desconoce identidad o domicilio; se publican <mark>una sola vez</mark> en el medio oficial y un periódico de circulación nacional.</li></ul>
-<p><b>En domicilio:</b> el notificador se cerciora del domicilio, busca al interesado, entrega copia y recaba firma. Si no está, deja <mark>citatorio</mark> para hora fija del día hábil siguiente; si no atiende, se entiende con cualquier persona del domicilio. Siempre se levanta <b>acta circunstanciada</b>.</p>
-<div class="tbl"><table><tr><th>Notificación</th><th>Surte efectos</th></tr>
-<tr><td>Personal (fr. I)</td><td>Al día siguiente de practicada</td></tr>
-<tr><td>Lista/estrado y edictos (II y III)</td><td>Al día siguiente de su publicación</td></tr>
-<tr><td>Medios electrónicos (Art. 87)</td><td><mark>El mismo día</mark> en que se confirme la recepción</td></tr>
-<tr><td>Correo certificado (Art. 87)</td><td>Desde el día hábil siguiente a la recepción</td></tr></table></div>
-<p><b>Art. 89 · Validez:</b> aunque no se haya hecho en forma, si la persona <mark>se muestra sabedora</mark>, surte efectos.</p>
-<h3>Citación · Art. 90</h3>
-<p>Todos deben presentarse cuando se les cite, <b>excepto</b>: el Presidente, los servidores del Art. 111 constitucional, el Consejero Jurídico del Ejecutivo, magistrados y jueces, y personas imposibilitadas (edad, enfermedad grave). A ellos se les toma testimonio <b>a distancia</b>, en sesión privada. A otros servidores públicos se les cita por su <b>superior jerárquico</b>.</p>
-<h3>Medios de apremio · Art. 104</h3>
-<div class="tbl"><table><tr><th></th><th>Ministerio Público</th><th>Órgano jurisdiccional</th></tr>
-<tr><td>Amonestación</td><td>✔</td><td>✔</td></tr>
-<tr><td>Multa</td><td><mark>20 a 1,000</mark> días</td><td><mark>20 a 5,000</mark> días</td></tr>
-<tr><td>Fuerza pública</td><td>✔</td><td>✔</td></tr>
-<tr><td>Arresto</td><td>Hasta 36 h</td><td>Hasta 36 h</td></tr></table></div>
-<div class="tip"><b>Truco:</b> el juez multa 5 veces más (5,000 vs 1,000). Trabajadores de salario mínimo: máximo 1 día de salario.</div>`,
-check:{q:"La notificación por medios electrónicos surte efectos…",o:["Al día siguiente","El mismo día en que se confirma la recepción","A los 3 días"],a:1,w:"Art. 87 CNPP."}},
+{t:"Cómo se avisa a las personas (notificaciones)",html:`
+<div class="frase">🎯 <b>En una frase:</b> notificar es <b>avisarle oficialmente</b> a alguien lo que decidió el juez o el MP.</div>
+<div class="simple"><b>Explícamelo fácil:</b> es como cuando te llega un aviso importante: te lo pueden dar <b>en persona</b>, <b>pegado en un tablero</b> o <b>publicado en el periódico</b> si nadie sabe dónde vives.</div>
+<h3>3 formas de avisar ${A_('82','CNPP')}</h3>
+<ol class="easy">
+<li><b>En persona:</b> en la audiencia, por correo electrónico o medio que tú diste, en el juzgado o en tu casa.</li>
+<li><b>Por lista o estrado</b> (un tablero de avisos del juzgado).</li>
+<li><b>Por edictos:</b> se publica <b>una sola vez</b> en el periódico oficial y en uno nacional, cuando no saben quién eres o dónde vives.</li>
+</ol>
+<div class="ej">💡 <b>En tu casa:</b> el notificador va y no estás → deja un <b>citatorio</b> para que lo esperes al <b>día hábil siguiente</b>. Si tampoco estás, se lo deja a quien esté en la casa.</div>
+<h3>¿Cuándo "cuenta" el aviso?</h3>
+<ul class="easy"><li>En persona, lista o edictos → al <b>día siguiente</b>.</li><li>Electrónico ${A_('87')} → <b>el mismo día</b> que confirman que lo recibiste.</li><li>${A_('89')} Si te avisaron mal pero <b>tú ya lo sabías</b>, cuenta igual.</li></ul>
+<h3>Si te citan, tienes que ir ${A_('90')}</h3>
+<p>Todos tienen que ir, <b>excepto</b> el Presidente, altos funcionarios, jueces y magistrados, y personas enfermas o muy mayores. Ellos declaran <b>por video</b>.</p>
+<h3>Si no obedeces: medios de apremio ${A_('104')}</h3>
+<p>Son <b>4 "jalones de oreja"</b>: amonestación, multa, mandar a la policía y arresto de hasta <b>36 horas</b>.</p>
+<div class="tip"><b>Truco:</b> 1-0-<b>4</b> = <b>4</b> medios. La multa del <b>MP llega a 1,000</b> días y la del <b>juez a 5,000</b> (el juez es más fuerte).</div>`,
+check:{q:"Nadie sabe dónde vive el imputado. ¿Cómo se le avisa?",o:["Por WhatsApp","Por edictos (periódico)","No se le avisa"],a:1,w:"Art. 82-III: edictos, publicados una sola vez."}},
 
-{t:"Sanciones y reparación del daño",html:`
-<p><b>Art. 45 Bis CPNL</b>: consecuencias jurídicas del delito: <mark>sanciones, medidas de seguridad y reparación del daño y perjuicio</mark>.</p>
-<h3>Sanciones · Art. 46 CPNL</h3>
-<div class="pills"><span class="pill">Prisión</span><span class="pill">Multa</span><span class="pill">Trabajo comunitario</span><span class="pill">Inhabilitación, suspensión y privación de derechos</span><span class="pill">Caución de no ofender</span><span class="pill">Amonestación</span><span class="pill">Publicación de sentencia</span><span class="pill">Confinamiento</span><span class="pill">Suspensión/disolución de sociedades</span><span class="pill">Decomiso</span><span class="pill">Destrucción de cosas peligrosas</span><span class="pill">Las demás de la ley</span></div>
-<h3>Sustitución de la pena · Art. 81 CPNL</h3>
-<p>Para quien delinque <mark>por primera vez</mark>:</p>
-<ul><li>Prisión <b>no mayor de 3 años</b> → puede sustituirse por <b>multa</b> (junto con trabajo comunitario).</li><li>Prisión <b>no mayor de 4 años</b> → por <b>trabajo en beneficio de la comunidad</b>.</li></ul>
-<div class="tip"><b>Truco:</b> <b>3 = multa</b>, <b>4 = trabajo comunitario</b>.</div>
-<h3>Obligados a reparar · Art. 145 CPNL</h3>
-<ul><li>Quienes ejercen la patria potestad, tutores y custodios de incapaces.</li><li>Patrones, empresas y personas morales por delitos de sus empleados en sus funciones.</li><li>Federación, Estado y municipios por sus servidores públicos.</li><li>Cualquier persona a la que la ley le dé responsabilidad por actos de terceros.</li></ul>
-<h3>Ley Federal del Trabajo (muerte)</h3>
-<p><b>Art. 500:</b> <mark>2 meses</mark> de salario para gastos funerarios + lo del Art. 502. <b>Art. 502:</b> <mark>5,000 días</mark> de salario.</p>`,
-check:{q:"Si la pena de prisión no excede de 4 años (primodelincuente), se puede sustituir por…",o:["Multa","Trabajo en beneficio de la comunidad","Amonestación"],a:1,w:"Art. 81: ≤3 años multa; ≤4 años trabajo comunitario."}},
+{t:"Castigos y pagar el daño",html:`
+<div class="frase">🎯 <b>En una frase:</b> cuando alguien comete un delito, le pueden poner <b>un castigo</b>, <b>medidas de seguridad</b> y lo obligan a <b>pagar el daño</b>.</div>
+<p>${A_('45 Bis','CPNL')} Son <b>3 consecuencias</b>: sanciones, medidas de seguridad y reparación del daño.</p>
+<h3>Tipos de castigo ${A_('46','CPNL')}</h3>
+<p>Prisión, multa, trabajo a favor de la comunidad, quitarle derechos, amonestación, decomiso, etc.</p>
+<h3>Cambiar la cárcel por otra cosa ${A_('81','CPNL')}</h3>
+<div class="simple"><b>Explícamelo fácil:</b> si es tu <b>primer delito</b>, el juez te puede "cambiar" la cárcel:</div>
+<ul class="easy"><li>Pena de <b>hasta 3 años</b> → la cambia por <b>multa</b>.</li><li>Pena de <b>hasta 4 años</b> → la cambia por <b>trabajo comunitario</b>.</li></ul>
+<div class="tip"><b>Truco:</b> <b>3 = $</b> (multa) · <b>4 = trabajo</b>.</div>
+<div class="ej">💡 <b>Ejemplo:</b> a Luis, que nunca había cometido un delito, le dieron 2 años. El juez puede cambiarlos por una multa.</div>
+<h3>¿Quién más paga los daños? ${A_('145','CPNL')}</h3>
+<ul class="easy"><li>Los <b>papás o tutores</b> por lo que hagan sus hijos menores.</li><li>Los <b>patrones o empresas</b> por lo que hagan sus empleados en el trabajo.</li><li>El <b>gobierno</b> por lo que hagan sus servidores públicos.</li></ul>
+<h3>Si muere un trabajador (LFT)</h3>
+<p>${A_('500','LFT')} <b>2 meses</b> de salario para el funeral + ${A_('502','LFT')} <b>5,000 días</b> de salario.</p>`,
+check:{q:"Primer delito, pena de 4 años. ¿Por qué se puede cambiar?",o:["Por multa","Por trabajo comunitario","No se puede"],a:1,w:"Art. 81: hasta 3 años → multa; hasta 4 → trabajo comunitario."}},
 
-{t:"Peritos y medidas de protección",html:`
-<p><b>Perito:</b> persona que se desempeña en un arte, materia o profesión y sirve a la autoridad para emitir un <mark>informe o dictamen</mark>.</p>
-<ul><li><b>Art. 272:</b> el MP o la Policía (con conocimiento del MP) ordenan peritajes. El dictamen escrito <mark>no exime</mark> al perito de declarar en juicio.</li><li><b>Art. 274 · Irreproducible:</b> si el objeto se consume, se usa la cantidad necesaria; si se consumirá todo, el MP notifica al defensor para que los peritos de ambas partes lo hagan juntos o lo presencien.</li><li><b>Art. 275 · Especiales:</b> en agresiones sexuales se integra un <b>equipo interdisciplinario</b> para concentrar las entrevistas en una sola sesión.</li><li><b>Art. 136 · Consultor técnico:</b> <mark>no emite peritajes, solo opiniones</mark>; acompaña y apoya a la parte en audiencia.</li></ul>
-<h3>Medidas de protección · Art. 137</h3>
-<p>Las ordena el <b>MP</b> cuando el imputado representa un <b>riesgo inminente</b> para la víctima:</p>
-<div class="pills"><span class="pill"><b>I</b> No acercarse ni comunicarse</span><span class="pill"><b>II</b> No acercarse al domicilio</span><span class="pill"><b>III</b> Separación del domicilio</span><span class="pill"><b>IV</b> Entrega de objetos y documentos</span><span class="pill"><b>V</b> No intimidar</span><span class="pill"><b>VI</b> Vigilancia del domicilio</span><span class="pill"><b>VII</b> Protección policial</span><span class="pill"><b>VIII</b> Auxilio inmediato</span><span class="pill"><b>IX</b> Refugios</span><span class="pill"><b>X</b> Reingreso al domicilio</span></div>
-<div class="tip"><b>Clave:</b> por las fracciones <b>I, II y III</b> debe haber audiencia dentro de <mark>5 días</mark> para que el juez las cancele, ratifique o modifique. Si se incumplen → medios de apremio.</div>
-<h3>Providencias precautorias · Art. 138</h3>
-<p>Para garantizar la reparación del daño: <mark>embargo de bienes</mark> e <mark>inmovilización de cuentas</mark>. Se cancelan si el imputado paga o garantiza, si hay absolución o sobreseimiento, etc.</p>
-<div class="tip"><b>Duración (Art. 139):</b> medidas de protección y providencias: máximo <b>60 días naturales</b>, prorrogables hasta <b>30</b>.</div>
-<p><b>Art. 98 Bis CPNL:</b> las órdenes de protección en violencia familiar u hostigamiento sexual se decretan <b>de oficio</b> y la víctima goza de la presunción de necesitarlas (no requiere más pruebas).</p>
-<p><b>Art. 367:</b> el órgano jurisdiccional puede ordenar medidas de <b>protección a testigos</b> y sus familiares.</p>`,
-check:{q:"¿Cuánto duran como máximo las medidas de protección?",o:["30 días, prorrogables 15","60 días naturales, prorrogables hasta 30","90 días sin prórroga"],a:1,w:"Art. 139 CNPP."}},
+{t:"Peritos y cómo se protege a la víctima",html:`
+<div class="frase">🎯 <b>En una frase:</b> los <b>peritos</b> son expertos que ayudan a investigar, y las <b>medidas de protección</b> cuidan a la víctima.</div>
+<h3>Peritos</h3>
+<div class="simple"><b>Explícamelo fácil:</b> el perito es "el experto": médico, químico, contador… Revisa algo y escribe un <b>dictamen</b> (su opinión profesional por escrito).</div>
+<ul class="easy">
+<li>${A_('272')} Aunque haya escrito su dictamen, <b>igual tiene que ir al juicio</b> a explicarlo.</li>
+<li>${A_('274')} Si la prueba <b>se acaba al analizarla</b> (por ejemplo, poquita droga), hay que <b>avisar al defensor</b> para que su perito también esté.</li>
+<li>${A_('275')} En delitos sexuales, un <b>equipo de expertos</b> entrevista a la víctima <b>una sola vez</b>, para no hacerla repetir.</li>
+<li>${A_('136')} El <b>consultor técnico</b> NO hace dictamen: solo <b>da su opinión</b> y apoya a su abogado.</li>
+</ul>
+<h3>Proteger a la víctima ${A_('137')}</h3>
+<div class="simple"><b>Explícamelo fácil:</b> si el agresor es un peligro, el MP puede ordenar cosas como: <b>no acercarse</b> a la víctima, <b>salirse de la casa</b>, devolverle sus documentos, <b>vigilancia</b> y <b>protección policial</b>, o llevarla a un <b>refugio</b>.</div>
+<p>👉 Para las 3 primeras (no acercarse, no ir a su casa, salirse de la casa) el juez revisa en una audiencia dentro de <b>5 días</b>.</p>
+<h3>Asegurar el dinero para la víctima ${A_('138')}</h3>
+<p>Se pueden <b>embargar bienes</b> o <b>congelar cuentas</b> del acusado para que luego pueda pagar el daño.</p>
+<div class="tip"><b>¿Cuánto duran? ${A_('139')}</b> Máximo <b>60 días</b>, y se pueden alargar <b>30</b> más.</div>
+<p>👉 En <b>violencia familiar</b> ${A_('98 Bis','CPNL')} la protección se da <b>de inmediato</b>, sin que la víctima tenga que probar que la necesita.</p>`,
+check:{q:"¿Cuánto duran como máximo las medidas de protección?",o:["60 días + 30 de prórroga","1 año","15 días"],a:0,w:"Art. 139 CNPP."}},
 
-{t:"Resoluciones, competencia e impedimentos",html:`
-<div class="tbl"><table><tr><th>Autos</th><th>Sentencias</th></tr>
-<tr><td><mark>No</mark> ponen fin al procedimiento; resuelven una controversia.</td><td><mark>Concluyen</mark> el procedimiento.</td></tr></table></div>
-<ul><li>Sentencia del <b>Tribunal de enjuiciamiento</b> (procedimiento ordinario): <b>absolutoria o condenatoria</b>.</li><li>Sentencia en <b>procedimiento abreviado</b> (juez de control): <mark>solo condenatoria</mark>.</li></ul>
-<h3>Incompetencia · Arts. 25 y 27</h3>
-<p>Puede ser por <b>declinatoria</b> o <b>inhibitoria</b>. Quien elige una <mark>no puede cambiar</mark> a la otra ni usarlas juntas o una tras otra.</p>
-<p><b>Declinatoria:</b> escrita u oral, hasta antes del <b>auto de apertura a juicio</b>. Si es del tribunal de enjuiciamiento: dentro de <b>3 días</b> desde que surte efectos la notificación de la fecha de juicio.</p>
-<h3>Excusa y recusación · Arts. 36 a 39</h3>
-<ul><li><b>Excusa:</b> el propio juez se separa <b>sin audiencia</b> de las partes.</li><li><b>Recusación:</b> la piden las partes cuando el juez <mark>no se excusa</mark> teniendo impedimento.</li><li>Las causas de impedimento <b>no se dispensan</b> por voluntad de las partes.</li></ul>
-<p><b>Causas de impedimento (Art. 37):</b> haber intervenido como MP, defensor, perito o testigo; ser cónyuge o pariente (recta sin límite; colateral y afinidad hasta 2º grado); tutor o curador; juicio pendiente; ser acreedor o deudor; haber denunciado o demandado a una parte; haber dado consejos u opiniones; recibir dádivas; y, en tribunal de enjuiciamiento, <mark>haber sido juez de control</mark> en el mismo asunto.</p>
-<h3>Acumulación · Art. 30</h3>
-<div class="pills"><span class="pill">Concurso de delitos</span><span class="pill">Delitos conexos</span><span class="pill">Autores o partícipes de un mismo delito</span><span class="pill">Un delito contra diversas personas</span></div>`,
-check:{q:"La sentencia en procedimiento abreviado puede ser…",o:["Solo absolutoria","Solo condenatoria","Absolutoria o condenatoria"],a:1,w:"Las dicta el juez de control y solo son condenatorias."}},
+{t:"Quién juzga y los tipos de resoluciones",html:`
+<div class="frase">🎯 <b>En una frase:</b> el juez debe ser el <b>correcto</b> (competente) y <b>neutral</b> (sin conflictos con las partes).</div>
+<h3>Autos y sentencias</h3>
+<ul class="easy"><li><b>Auto:</b> decisión de "a medio camino"; <b>no termina</b> el caso.</li><li><b>Sentencia:</b> decisión <b>final</b>; <b>termina</b> el caso.</li></ul>
+<div class="ej">💡 En <b>juicio normal</b> la sentencia puede ser de culpable o de inocente. En el <b>procedimiento abreviado</b> siempre es de <b>culpable</b>, porque la persona aceptó su responsabilidad.</div>
+<h3>"Este juez no es el que toca" (incompetencia) ${A_('25')}</h3>
+<p>Se pide de 2 formas: <b>declinatoria</b> (le pides al juez que se quite) o <b>inhibitoria</b> (le pides al otro juez que lo reclame). <b>Escoges una</b> y ya no la puedes cambiar.</p>
+<h3>Juez con conflicto: excusa y recusación ${A_('36','')}–39</h3>
+<div class="simple"><b>Explícamelo fácil:</b> si el juez es <b>pariente, amigo, deudor o enemigo</b> de alguna parte, no puede juzgar.<br>• <b>Excusa:</b> el juez <b>solito se quita</b>.<br>• <b>Recusación:</b> el juez no se quitó, así que <b>las partes piden que lo quiten</b>.</div>
+<p>👉 ${A_('37')} Un juez de juicio no puede ser el mismo que fue <b>juez de control</b> en ese caso.</p>
+<h3>Juntar casos (acumulación) ${A_('30')}</h3>
+<p>Se juntan cuando son varios delitos de la misma persona, delitos relacionados, varios participantes en el mismo delito o un delito contra varias víctimas.</p>`,
+check:{q:"El juez sabe que es primo del acusado y se separa solo. Eso es…",o:["Recusación","Excusa","Declinatoria"],a:1,w:"Excusa = el juez se quita solo. Recusación = lo piden las partes."}},
 
-{t:"Soluciones alternas y procedimiento abreviado",html:`
-<div class="tip"><b>Art. 184:</b> soluciones alternas = <b>acuerdo reparatorio</b> y <b>suspensión condicional del proceso</b>. <b>Art. 185:</b> el <b>procedimiento abreviado</b> es forma de <mark>terminación anticipada</mark>.</div>
-<h3>Acuerdo reparatorio · Arts. 186-187</h3>
-<p>Entre víctima e imputado; aprobado por el MP o juez de control y cumplido → <mark>extingue la acción penal</mark>. Se cumple en el acto o en un plazo. Se puede impugnar en <b>5 días</b> ante el juez de control.</p>
-<p><b>Procede en:</b> delitos de querella o que admiten perdón; delitos <b>culposos</b>; delitos <b>patrimoniales sin violencia</b>. <b>No procede</b> si ya celebró acuerdos por los mismos delitos dolosos, ni en <b>violencia familiar</b>.</p>
-<div class="tip"><b>Truco:</b> <b>Q</b>uerella · <b>C</b>ulposo · <b>P</b>atrimonial sin violencia = "<b>QCP</b>".</div>
-<h3>Suspensión condicional del proceso · Arts. 191-195</h3>
-<ul><li>Plan de reparación + condiciones; si se cumple, extingue la acción penal.</li><li><b>Cuándo:</b> después del <b>auto de vinculación</b> y hasta antes del <b>auto de apertura a juicio</b>.</li><li><b>Requisitos (192):</b> media aritmética de prisión <mark>≤ 5 años</mark>; sin oposición fundada de la víctima; <b>2 años</b> desde cumplimiento o <b>5</b> desde incumplimiento de una anterior.</li><li><b>Plazo (195):</b> de <mark>6 meses a 3 años</mark>.</li><li>Condiciones (residir en un lugar, no consumir drogas, tratamiento, trabajo, no portar armas, no conducir, no viajar al extranjero, cumplir alimentos, etc.). Las supervisa la <b>unidad de evaluación de medidas cautelares</b>.</li></ul>
-<h3>Procedimiento abreviado · Arts. 201-202</h3>
-<ul><li>Lo <b>solicita el MP</b> con la acusación; sin oposición <b>fundada</b> de la víctima.</li><li>El imputado: está informado, <b>renuncia al juicio oral</b>, consiente, <mark>admite su responsabilidad</mark> y acepta ser sentenciado con los datos del MP.</li><li><b>Cuándo:</b> después del auto de vinculación y antes del auto de apertura a juicio oral.</li><li><b>Reducción</b> (sin condena previa por doloso y media ≤ 5 años): hasta <mark>la mitad</mark> de la pena mínima en <b>dolosos</b> y hasta <mark>dos terceras partes</mark> en <b>culposos</b>.</li></ul>`,
-check:{q:"El plazo de la suspensión condicional del proceso es de…",o:["3 meses a 1 año","6 meses a 3 años","1 a 5 años"],a:1,w:"Art. 195 CNPP."}},
+{t:"Arreglos para no llegar a juicio",html:`
+<div class="frase">🎯 <b>En una frase:</b> hay <b>3 caminos</b> para terminar el caso <b>sin juicio completo</b>.</div>
+<div class="simple"><b>Explícamelo fácil:</b><br>🤝 <b>Acuerdo reparatorio:</b> la víctima y el acusado <b>se arreglan</b> (por ejemplo, te pago el daño) y se acaba el caso.<br>⏸️ <b>Suspensión condicional:</b> el caso se <b>"pausa"</b>; si el acusado se porta bien y cumple condiciones, se acaba.<br>⚡ <b>Procedimiento abreviado:</b> el acusado <b>acepta su culpa</b> y le bajan la pena.</div>
+<p>${A_('184')} Los 2 primeros son <b>soluciones alternas</b>. ${A_('185')} El abreviado es <b>terminación anticipada</b>.</p>
+<h3>🤝 Acuerdo reparatorio ${A_('187')}</h3>
+<p>Solo en: delitos de <b>querella</b>, delitos <b>culposos</b> (sin intención) y delitos contra el <b>patrimonio sin violencia</b> (por ejemplo, un robo sin golpes).</p>
+<div class="tip"><b>Truco: QCP</b> = <b>Q</b>uerella · <b>C</b>ulposo · <b>P</b>atrimonial. ❌ Nunca en <b>violencia familiar</b>.</div>
+<h3>⏸️ Suspensión condicional ${A_('192')} ${A_('195')}</h3>
+<ul class="easy"><li>Solo si la <b>media aritmética</b> de la pena es <b>de 5 años o menos</b>.</li><li>La "pausa" dura de <b>6 meses a 3 años</b>.</li><li>Condiciones: no tomar alcohol ni drogas, no portar armas, no viajar, tener trabajo, ir a terapia…</li></ul>
+<h3>⚡ Procedimiento abreviado ${A_('201')} ${A_('202')}</h3>
+<ul class="easy"><li>Lo pide el <b>MP</b>; el acusado <b>acepta su culpa</b> y <b>renuncia al juicio</b>.</li><li>Premio: le bajan hasta la <b>mitad</b> de la pena mínima (delitos con intención) o hasta <b>dos terceras partes</b> (delitos sin intención).</li></ul>
+<div class="tip"><b>¿Cuándo se piden la suspensión y el abreviado?</b> Después de la <b>vinculación a proceso</b> y antes del <b>auto de apertura a juicio</b>.</div>`,
+check:{q:"La víctima y el acusado se arreglan pagando el daño. ¿Qué figura es?",o:["Acuerdo reparatorio","Procedimiento abreviado","Cateo"],a:0,w:"Art. 186-187: acuerdo reparatorio."}},
 
-{t:"Actos de investigación",html:`
-<div class="tbl"><table><tr><th>Acto</th><th>Lo clave</th></tr>
-<tr><td><b>Inspección</b> (267)</td><td>Estado de lugares, objetos, instrumentos o productos del delito; lo que se aprecia por los <b>sentidos</b>. Debe constar en registro.</td></tr>
-<tr><td><b>Inspección de personas</b> (268)</td><td>En flagrancia o con indicios; exploración <b>externa</b>. Si expone partes íntimas → <mark>autorización judicial</mark>.</td></tr>
-<tr><td><b>Revisión corporal</b> (269)</td><td>Muestras de fluidos, cabello, sangre, imágenes: <mark>voluntaria</mark>, informando el derecho a negarse; personal del <b>mismo sexo</b> o el que la persona elija.</td></tr>
-<tr><td><b>Negativa</b> (270)</td><td>El MP pide al juez la autorización inmediata.</td></tr>
-<tr><td><b>Reconocimiento de personas</b> (277)</td><td>Con reserva; procede <b>sin consentimiento</b> del imputado pero <mark>con su defensor</mark>.</td></tr>
-<tr><td><b>Por fotografía</b> (279)</td><td>Con fotos de personas parecidas, <mark>sin necesidad del defensor</mark>. No se usa si el imputado es conocido y está disponible.</td></tr>
-<tr><td><b>Reconocimiento de objeto</b> (280)</td><td>Primero se <b>describe</b>, luego se presenta.</td></tr>
-<tr><td><b>Comunicaciones entre particulares</b> (276)</td><td>Aportadas voluntariamente por <b>uno de los participantes</b>; vinculadas al delito.</td></tr>
-<tr><td><b>Intervención de comunicaciones</b> (291)</td><td>La solicitan el titular de la PGR o los procuradores al <mark>juez federal de control</mark>; se resuelve en máximo <b>6 horas</b>.</td></tr>
-<tr><td><b>Localización geográfica</b> (303)</td><td>El Procurador la ordena directamente en casos urgentes (secuestro, extorsión…); informa al juez en <mark>48 horas</mark>.</td></tr>
-<tr><td><b>Cateo</b> (282-283)</td><td>Domicilio o propiedad privada → <mark>autorización judicial</mark>; indica lugar, personas, objetos y motivos.</td></tr></table></div>
-<p><b>Ley General de Víctimas, Art. 123-X:</b> al entregar el cuerpo sin sentencia ejecutoriada, se informa a la víctima que <mark>no debe cremarlo</mark> (derecho a la verdad y justicia).</p>
-<div class="tip"><b>No confundas:</b> reconocimiento <b>en persona</b> = con defensor · <b>por foto</b> = sin defensor.</div>`,
-check:{q:"La intervención de comunicaciones privadas la autoriza…",o:["El MP directamente","El juez federal de control","El juez de lo civil"],a:1,w:"Art. 291: el titular de la PGR o procuradores la solicitan al juez federal de control."}}
+{t:"Cómo se investiga (actos de investigación)",html:`
+<div class="frase">🎯 <b>En una frase:</b> son las cosas que hacen el MP y la policía para <b>conseguir pruebas</b>, y cuáles necesitan <b>permiso del juez</b>.</div>
+<div class="simple"><b>Regla de oro:</b> si se mete con algo <b>muy privado</b> (tu casa, tus llamadas, tus partes íntimas o tus muestras cuando te niegas) → <b>necesita permiso del juez</b>.</div>
+<ul class="easy">
+<li>${A_('267')} <b>Inspección:</b> revisar con los sentidos un lugar u objeto (ver, oler, tocar).</li>
+<li>${A_('268')} <b>Revisar a una persona:</b> solo por fuera. Si hay que ver <b>partes íntimas</b> → permiso del juez.</li>
+<li>${A_('269')} <b>Muestras del cuerpo</b> (sangre, cabello): deben pedírtelas y <b>puedes decir que no</b>. Las toma alguien de tu mismo sexo.</li>
+<li>${A_('270')} Si <b>te niegas</b> → el MP le pide <b>permiso al juez</b>.</li>
+<li>${A_('277')} <b>Reconocer a alguien en persona</b> (fila de identificación): se puede sin que el acusado quiera, pero <b>con su abogado presente</b>.</li>
+<li>${A_('279')} <b>Reconocer por foto:</b> <b>no</b> se necesita al abogado.</li>
+<li>${A_('276')} <b>Conversaciones que tú grabaste</b> (en las que participaste) se pueden entregar como prueba.</li>
+<li>${A_('291')} <b>Intervenir llamadas o mensajes</b> de otros → lo pide el fiscal al <b>juez federal</b>, que responde en <b>6 horas</b>.</li>
+<li>${A_('303')} <b>Ubicar un celular en tiempo real</b> (secuestro, extorsión): el fiscal lo ordena <b>directo</b> y avisa al juez en <b>48 horas</b>.</li>
+<li>${A_('282')} <b>Cateo:</b> entrar a una <b>casa</b> → siempre con <b>orden del juez</b>.</li>
+</ul>
+<div class="tip"><b>No confundas:</b> reconocimiento <b>en persona = con abogado</b> · <b>por foto = sin abogado</b>.</div>
+<p>👉 Ley General de Víctimas: si te entregan el cuerpo de un familiar antes de que el caso termine, <b>no lo puedes cremar</b> (podrían necesitar revisarlo).</p>`,
+check:{q:"La policía quiere entrar a una casa a buscar pruebas. ¿Qué necesita?",o:["Nada","Orden de cateo del juez","Permiso del vecino"],a:1,w:"Art. 282: el cateo de un domicilio requiere autorización judicial."}}
+];
+const GLOS=[
+["Imputado","La persona a la que se acusa de cometer un delito."],
+["Víctima / ofendido","La persona a la que le hicieron el daño."],
+["MP (Ministerio Público)","El fiscal: investiga y acusa."],
+["Juez de control","Juez que cuida que en la investigación se respeten los derechos y autoriza cosas como cateos."],
+["Tribunal de enjuiciamiento","Los jueces del juicio oral, los que deciden si es culpable o no."],
+["Querella","Delitos que solo se persiguen si la víctima denuncia (por ejemplo, lesiones leves)."],
+["De oficio","Delitos que se persiguen aunque la víctima no quiera (por ejemplo, homicidio)."],
+["Doloso / culposo","Doloso: con intención. Culposo: sin intención, por descuido."],
+["Vinculación a proceso","Cuando el juez dice: 'sí hay datos, este caso sigue'."],
+["Auto de apertura a juicio","Cuando el juez manda el caso al juicio oral."],
+["Sentencia ejecutoriada / firme","Sentencia que ya no se puede cambiar ni impugnar."],
+["Media aritmética","(Pena mínima + pena máxima) ÷ 2."],
+["Reparación del daño","Pagarle a la víctima lo que perdió o le costó el delito."],
+["CNPP / CPNL","CNPP: Código Nacional de Procedimientos Penales. CPNL: Código Penal de Nuevo León."]
 ];
 
 const Q=[
@@ -417,8 +468,9 @@ function mcq(box,q,opts,ans,why,onDone){
   });
 }
 const A=document.getElementById('aprende');
+{const g=document.createElement('details');g.className='unit glos';g.open=true;g.innerHTML=`<summary><span class="num">📘</span><h2>Antes de empezar: palabras que debes entender</h2><span class="chev">›</span></summary><div class="ub"><p>Si entiendes estas palabras, todo lo demás se vuelve mucho más fácil.</p><dl class="gl">${GLOS.map(([w,d])=>`<dt>${w}</dt><dd>${d}</dd>`).join('')}</dl></div>`;A.appendChild(g);}
 UNITS.forEach((u,k)=>{
-  const d=document.createElement('details'); d.className='unit'+(done.includes(k)?' done':''); if(k===0)d.open=true;
+  const d=document.createElement('details'); d.className='unit'+(done.includes(k)?' done':''); 
   d.innerHTML=`<summary><span class="num">${done.includes(k)?'✓':k+1}</span><h2>${u.t}</h2><span class="chev">›</span></summary><div class="ub">${u.html}<div class="check"><p>Comprueba: ${u.check.q}</p><div class="cb"></div></div></div>`;
   A.appendChild(d);
   mcq(d.querySelector('.cb'),u.check.q,u.check.o,u.check.a,u.check.w,()=>{if(!done.includes(k)){done.push(k);store.set('done',done);d.classList.add('done');d.querySelector('.num').textContent='✓';prog()}});
